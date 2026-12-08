@@ -27,8 +27,8 @@ Note: Before I started timing, the base image was not available on my machine, s
 
 This repo is based on the following assumptions:
 
-- Your Docker host is compatible with [Alpine Linux 3.24](https://www.alpinelinux.org/posts/Alpine-3.24.0-released.html), which requires Docker 20.10.0 or later
-- Your app is compatible with [Ruby 4.0 for Alpine Linux](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.24/Dockerfile)
+- Your Docker host is compatible with [Alpine Linux 3.25](https://www.alpinelinux.org/posts/alpine-3.25.0-released/), which requires Docker 20.10.0 or later
+- Your app is compatible with [Ruby 4.0 for Alpine Linux](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
 - Your app uses Ruby on Rails 7.1 or later (including Rails 8.1)
 - Your app uses PostgreSQL, SQLite or MySQL/MariaDB
 - Your app installs Node modules with [Yarn](https://yarnpkg.com/), [pnpm](https://pnpm.io/) or [Bun](https://bun.sh/) (automatically detected)
@@ -44,7 +44,7 @@ It uses [multi-stage building](https://docs.docker.com/develop/develop-images/mu
 
 The `builder` stage installs Ruby gems and Node modules. It also includes Git, Node.js and some build tools - all we need to compile assets.
 
-- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.24/Dockerfile)
+- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
 - Adds packages needed for installing gems and compiling assets: Git, Node.js, PostgreSQL client and build tools
 - Adds some default Ruby gems (Rails 8.1 etc., see [Gemfile](./builder/Gemfile))
 - Adds Bun in a pinned version. Alpine and corepack do not supply Bun, so the image downloads it.
@@ -64,7 +64,7 @@ See [builder/Dockerfile](./builder/Dockerfile)
 
 The `final` stage builds the production image, which includes just the bare minimum.
 
-- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.24/Dockerfile)
+- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
 - Adds packages needed for production: `postgresql-client`, `tzdata`, `gcompat`, `brotli-libs`, `jemalloc`
 - Preloads [jemalloc](https://jemalloc.net/) via `LD_PRELOAD` for reduced memory usage and lower latency
 - Ships `brotli-libs` so [`rack-brotli`](https://github.com/marcotc/rack-brotli) can serve Brotli-compressed responses
@@ -78,7 +78,7 @@ See [final/Dockerfile](./final/Dockerfile)
 
 Using [Dependabot](https://dependabot.com/), every updated Ruby gem results in an updated image.
 
-Dependabot does not track Ruby, Node.js and Bun. These versions are pinned in the Dockerfiles and get updated by hand. As a result, a new upstream release cannot enter your builds without a commit in this repository.
+Dependabot also tracks the digest of the Ruby base image. The digest is a checksum that identifies one exact build of the image. When docker-library rebuilds the image, for example for a new Alpine release, Dependabot makes a commit that updates the digest. Node.js comes from Alpine (`nodejs-current`) and changes with the Alpine version. The Dockerfiles pin the Ruby version and Bun, and we update them by hand. As a result, a new upstream release cannot enter your builds without a commit in this repository.
 
 ### How to use for your Rails application
 
