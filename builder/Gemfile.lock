@@ -108,7 +108,7 @@ GEM
       activerecord (>= 4.0.0)
     globalid (1.5.0)
       activesupport (>= 6.1)
-    honeybadger (6.10.2)
+    honeybadger (6.10.3)
       logger
       ostruct
     http-accept (1.7.0)
