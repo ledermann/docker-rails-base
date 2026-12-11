@@ -97,7 +97,7 @@ GEM
     domain_name (0.7.20261117)
     drb (2.3.0)
     dry-cli (1.4.1)
-    erb (6.0.7)
+    erb (6.1.0)
     erubi (1.13.1)
     ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-musl)
