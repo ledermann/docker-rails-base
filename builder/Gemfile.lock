@@ -271,8 +271,8 @@ GEM
     redcarpet (3.6.1)
     redis-client (0.32.0)
       connection_pool
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     request_store (1.7.0)
       rack (>= 1.4)
     responders (3.2.1)
