@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM ruby:4.0.10-alpine@sha256:2683bb75460193a2a7c3bb63189929587a224bcdeeb01247361350a588969208
+FROM ruby:4.1.0-alpine@sha256:77cd96d2fdde67726434e43297bd2d368deee885c1f5237db20aed7da109251d
 
 # Add basic packages
 RUN apk add --no-cache \
@@ -9,7 +9,8 @@ RUN apk add --no-cache \
       gcompat \
       jemalloc \
       postgresql-client \
-      tzdata
+      tzdata \
+      xz-libs
 
 # Configure Rails
 ENV RAILS_LOG_TO_STDOUT=true \
