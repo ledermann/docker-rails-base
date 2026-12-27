@@ -28,7 +28,7 @@ Note: Before I started timing, the base image was not available on my machine, s
 This repo is based on the following assumptions:
 
 - Your Docker host is compatible with [Alpine Linux 3.25](https://www.alpinelinux.org/posts/alpine-3.25.0-released/), which requires Docker 20.10.0 or later
-- Your app is compatible with [Ruby 4.0 for Alpine Linux](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
+- Your app is compatible with [Ruby 4.1 for Alpine Linux](https://github.com/docker-library/ruby/blob/master/4.1/alpine3.25/Dockerfile)
 - Your app uses Ruby on Rails 7.1 or later (including Rails 8.1)
 - Your app uses PostgreSQL, SQLite or MySQL/MariaDB
 - Your app installs Node modules with [Yarn](https://yarnpkg.com/), [pnpm](https://pnpm.io/) or [Bun](https://bun.sh/) (automatically detected)
@@ -44,7 +44,7 @@ It uses [multi-stage building](https://docs.docker.com/develop/develop-images/mu
 
 The `builder` stage installs Ruby gems and Node modules. It also includes Git, Node.js and some build tools - all we need to compile assets.
 
-- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
+- Based on [ruby:4.1.0-alpine](https://github.com/docker-library/ruby/blob/master/4.1/alpine3.25/Dockerfile)
 - Adds packages needed for installing gems and compiling assets: Git, Node.js, PostgreSQL client and build tools
 - Adds some default Ruby gems (Rails 8.1 etc., see [Gemfile](./builder/Gemfile))
 - Adds Bun in a pinned version. Alpine and corepack do not supply Bun, so the image downloads it.
@@ -64,7 +64,7 @@ See [builder/Dockerfile](./builder/Dockerfile)
 
 The `final` stage builds the production image, which includes just the bare minimum.
 
-- Based on [ruby:4.0.10-alpine](https://github.com/docker-library/ruby/blob/master/4.0/alpine3.25/Dockerfile)
+- Based on [ruby:4.1.0-alpine](https://github.com/docker-library/ruby/blob/master/4.1/alpine3.25/Dockerfile)
 - Adds packages needed for production: `postgresql-client`, `tzdata`, `gcompat`, `brotli-libs`, `jemalloc`
 - Preloads [jemalloc](https://jemalloc.net/) via `LD_PRELOAD` for reduced memory usage and lower latency
 - Ships `brotli-libs` so [`rack-brotli`](https://github.com/marcotc/rack-brotli) can serve Brotli-compressed responses
@@ -87,8 +87,8 @@ Dependabot also tracks the digest of the Ruby base image. The digest is a checks
 Add this `Dockerfile` to your application:
 
 ```Dockerfile
-FROM ghcr.io/ledermann/rails-base-builder:4.0.10-alpine AS builder
-FROM ghcr.io/ledermann/rails-base-final:4.0.10-alpine
+FROM ghcr.io/ledermann/rails-base-builder:4.1.0-alpine AS builder
+FROM ghcr.io/ledermann/rails-base-final:4.1.0-alpine
 USER app
 # Optional: Enable YJIT
 # ENV RUBY_YJIT_ENABLE=1
@@ -205,6 +205,7 @@ When a new Ruby version comes out, a new tag is introduced and the images will b
 
 | Ruby version | Tag           | First published |
 | ------------ | ------------- | --------------- |
+| 4.1.0        | 4.1.0-alpine  | 2026-12-27      |
 | 4.0.10       | 4.0.10-alpine | 2026-11-19      |
 | 4.0.9        | 4.0.9-alpine  | 2026-10-23      |
 | 4.0.8        | 4.0.8-alpine  | 2026-10-23      |

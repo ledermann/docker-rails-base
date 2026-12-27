@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TAG_NAME: 4.0.10-alpine
+  TAG_NAME: 4.1.0-alpine
 
 jobs:
   build:
