@@ -352,7 +352,7 @@ GEM
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
     yaml (0.4.0)
-    zeitwerk (2.8.3)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   aarch64-linux-musl
