@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM ruby:4.1.0-alpine@sha256:77cd96d2fdde67726434e43297bd2d368deee885c1f5237db20aed7da109251d
+FROM ruby:4.1.0-alpine@sha256:f349524e251e49b841eb3211f59a7d817d1c500be936c122f6b7f8bed66508da
 
 # Add basic packages
 RUN apk add --no-cache \
